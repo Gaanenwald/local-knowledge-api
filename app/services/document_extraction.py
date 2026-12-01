@@ -1,11 +1,7 @@
 from fastapi import UploadFile, HTTPException
-from pymupdf import pymupdf
 
 from config import settings
 from registries import content_extractors
-
-
-
 
 
 def file_validate(file: UploadFile):
