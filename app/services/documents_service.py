@@ -2,6 +2,7 @@ from fastapi import UploadFile, Request
 
 from models.document import Document
 from services.block_extraction import get_block_extractor
+from services.chunking import Chunker
 from services.document_extraction import file_validate, get_file_content
 
 
@@ -11,6 +12,9 @@ class DocumentsService:
         content = await get_file_content(file, file_extension)
         extractor = get_block_extractor(file_extension)
         blocks = extractor.extract(content)
+        tokenizer = request.state.tokenizer
+        chunker = Chunker(tokenizer)
+        chunks = chunker.chunk(blocks)
 
         return Document(
             filename=file.filename,
